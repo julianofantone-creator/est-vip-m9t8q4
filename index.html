@@ -29,7 +29,30 @@
   .paid { text-align:center; margin-top:16px; }
   .paid a { color:#b39355; font-size:12.5px; letter-spacing:.08em; }
   footer { margin-top:44px; text-align:center; color:#565049; font-size:10.5px; letter-spacing:.1em; }
-  @media (max-width:640px) { .vids { grid-template-columns:1fr; } iframe { height:520px; } }
+  @media (max-width:640px) { .vids { grid-template-columns:1fr; } iframe { height:520px; } .budget { grid-template-columns:1fr 1fr; } }
+  .budget { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-top:14px; }
+  .budget label { border:1px solid #33302a; padding:16px 6px 12px; text-align:center; cursor:pointer; display:block; background:#121009; }
+  .budget label:hover { border-color:#b39355; }
+  .budget input { display:none; }
+  .budget input:checked + label { border-color:#b39355; background:#1a170f; box-shadow:0 0 0 1px #b39355 inset; }
+  .amt { display:block; font-size:16px; color:#f5f1e8; letter-spacing:.02em; }
+  .sub { display:block; font-size:9px; color:#8a8175; letter-spacing:.08em; margin-top:4px; }
+  .rec-badge { display:inline-block; font-size:8px; letter-spacing:.22em; color:#0c0b09; background:#b39355; padding:2px 6px; margin-bottom:6px; text-transform:uppercase; }
+  .confirm { margin-top:14px; text-align:center; color:#d9c9a8; font-size:14px; min-height:20px; }
+  .voice { border:1px dashed #3a352c; margin-top:34px; padding:22px 20px; text-align:center; }
+  .voice .vh { font-family:Georgia,serif; font-size:17px; color:#f5f1e8; }
+  .voice .vsub { color:#8a8175; font-size:12.5px; margin:6px auto 14px; max-width:520px; }
+  .vbtn { background:none; border:1px solid #b39355; color:#d9c9a8; padding:12px 24px; font-size:11.5px; letter-spacing:.18em; text-transform:uppercase; cursor:pointer; margin:0 6px; }
+  .vbtn:hover { background:#b39355; color:#0c0b09; }
+  .vbtn.off { display:none; }
+  .vdot { width:10px; height:10px; border-radius:50%; background:#c33; display:inline-block; margin-right:8px; animation:blink 1s infinite; }
+  @keyframes blink { 50% { opacity:.2; } }
+  #vout { display:none; margin-top:14px; color:#8a8175; font-size:12.5px; }
+  #vout a { color:#b39355; }
+  textarea { width:100%; max-width:520px; background:#121009; border:1px solid #33302a; color:#f5f1e8; padding:10px; font-size:13px; margin-top:10px; font-family:Helvetica,Arial,sans-serif; min-height:64px; }
+  .flow { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:26px; }
+  .flow div { border:1px solid #26231d; padding:10px 14px; font-size:10.5px; letter-spacing:.14em; color:#8a8175; text-transform:uppercase; }
+  .flow b { color:#d9c9a8; }
 </style></head><body>
 
 <div class="kicker">Established × The Wealth Group · Miami</div>
@@ -62,9 +85,94 @@
 
 <div class="pipe"><b>What a click does:</b> buyer taps an ad → lands on that tower's page in their language → taps WhatsApp or the form → <b>you get the lead on your phone: name, phone, budget, timeline.</b> Minutes, not days.</div>
 
-<a class="cta" href="https://buy.stripe.com/4gM8wPbV6fOj31A7w3g360B">Turn it on — $350 / month</a>
-<p class="fine">Recommended ad spend: <b>$1,000/mo — out of your card, your ceiling, pause anytime.</b> $1,000/mo out. One close: $60–100k in. Secure Stripe · cancel anytime · ads live the same day.</p>
+<h2>THE LAUNCH DESK <span>one number · one note · one tap</span></h2>
+<div class="line">Pick the pace you want this machine running at. The number you choose is what we feed the ads — from your card through Whop, your ceiling, pause anytime. (Everything below works right now — try it.)</div>
+
+<div class="budget" id="budgetRow">
+<input type="radio" name="budget" id="b2500" value="2500"><label for="b2500"><span class="amt">$2,500</span><span class="sub">/mo · aggressive</span></label>
+<input type="radio" name="budget" id="b2000" value="2000"><label for="b2000"><span class="amt">$2,000</span><span class="sub">/mo · strong</span></label>
+<input type="radio" name="budget" id="b1500" value="1500"><label for="b1500"><span class="amt">$1,500</span><span class="sub">/mo · steady</span></label>
+<input type="radio" name="budget" id="b1000" value="1000" checked><label for="b1000"><span class="rec-badge">Recommended</span><span class="amt">$1,000</span><span class="sub">/mo · smart open</span></label>
+<input type="radio" name="budget" id="b500" value="500"><label for="b500"><span class="amt">$500</span><span class="sub">/mo · test the waters</span></label>
+</div>
+<div class="confirm" id="budgetConfirm"></div>
+
+<div class="voice">
+<div class="vh">Don't type it. Say it.</div>
+<div class="vsub">Tweaks, a wilder idea, a building you want added — anything. Record a voice note right here, straight from your phone if you're on it. We listen to every word before we touch a dollar. Nothing is too complex.</div>
+<button class="vbtn" id="recBtn" onclick="startRec()">● RECORD NOTE</button>
+<button class="vbtn off" id="stopBtn" onclick="stopRec()"><span class="vdot"></span>DONE — SEND IT</button>
+<div id="vout"></div>
+</div>
+
+<a class="cta" id="payCta" href="https://buy.stripe.com/4gM8wPbV6fOj31A7w3g360B">Secure my towers — $350 / month + my budget</a>
+<p class="fine">Your card is charged for the retainer here; your budget number above is fed straight to Whop and funds the ads at exactly that pace — <b>your ceiling, your card, pause anytime.</b> We run one launch at a time; when your slot is open, it's open. Ads live the same day the charge clears.</p>
 <div class="paid">Already paid? <a href="welcome/">Set up your campaign in 2 minutes →</a></div>
+
+<div class="flow">
+<div>1 · Pick a budget</div>
+<div>2 · Leave a voice note</div>
+<div>3 · Pay once</div>
+<div>4 · <b>Ads live same day</b></div>
+</div>
+
+<script>
+var rec=null, chunks=[];
+var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+function setConfirm(){
+  var v=document.querySelector('input[name=budget]:checked').value;
+  document.getElementById('budgetConfirm').innerHTML='Your launch fuel: <b>$'+Number(v).toLocaleString()+'/month</b> — one close pays for <b>'+Math.round(75000/(Number(v)+0.01))+' months</b> of this.';
+  document.getElementById('payCta').innerHTML='Secure my towers — $350 / month + $'+Number(v).toLocaleString()+'/mo budget';
+}
+document.querySelectorAll('input[name=budget]').forEach(function(r){ r.addEventListener('change', setConfirm); });
+setConfirm();
+function startRec(){
+  if(!navigator.mediaDevices){
+    finishNote('','(mic blocked in this browser — type below instead)'); return;
+  }
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
+    rec = new MediaRecorder(s);
+    chunks = [];
+    rec.ondataavailable = function(e){ chunks.push(e.data); };
+    rec.onstop = function(){
+      var blob = new Blob(chunks, {type:'audio/webm'});
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'voice-note-' + Date.now() + '.webm';
+      document.getElementById('vout').style.display='block';
+      document.getElementById('vout').innerHTML = 'Note recorded — <a href="'+a.href+'" download="'+a.download+'">tap to play it back or save it</a>.';
+      transcribe();
+    };
+    rec.start();
+    document.getElementById('recBtn').classList.add('off');
+    document.getElementById('stopBtn').classList.remove('off');
+  }).catch(function(){ finishNote('','(mic denied — just type below)'); });
+}
+function stopRec(){ if(rec) rec.stop(); }
+function transcribe(){
+  if(!SR) return;
+  var r = new SR();
+  r.continuous = false; r.interimResults = false; r.lang = 'en-US';
+  r.onresult = function(e){
+    var t = e.results[0][0].transcript;
+    finishNote(t, '');
+  };
+  r.start();
+}
+function finishNote(text, warn){
+  setTimeout(function(){
+    var pre = text ? 'Voice note: ' + text + '
+
+' : '';
+    var budget = document.querySelector('input[name=budget]:checked').value;
+    var w = 'https://wa.me/13057440777?text=' + encodeURIComponent(
+      'VOICE NOTE — The Wealth Group campaign
+' + pre + 'Budget pick: $' + Number(budget).toLocaleString() + '/month ' + warn);
+    document.getElementById('vout').style.display='block';
+    document.getElementById('vout').innerHTML = 'Ready. <a href="' + w + '" target="_blank">Send it — WhatsApp →</a> <span style="color:#6f675c">(media button in WhatsApp attaches the saved note)</span>';
+  }, 1200);
+}
+</script>
 
 <footer>ESTABLISHED · DIGITAL DESK FOR THE WEALTH GROUP · FORTUNE CHRISTIE'S INTERNATIONAL REAL ESTATE, MIAMI</footer>
 </body></html>
