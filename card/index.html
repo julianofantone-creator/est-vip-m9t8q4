@@ -35,8 +35,8 @@
 <h1>Your card. One job.</h1>
 <div class="sub">This card pays for the ads that send you deals. That's it. Nothing else ever goes on it.</div>
 
-<div class="row"><span class="n">1</span><span class="t">$400/month — your retainer.<small>Already set up when you signed up. Covers everything we do for you.</small></span></div>
-<div class="row"><span class="n">2</span><span class="t">Up to $400/month — the ads.<small>This is the only other charge. We point every dollar of it at verified $3M–$15M+ Miami condo buyers. You see receipts. You set the cap.</small></span></div>
+<div class="row"><span class="n">1</span><span class="t">$350/month — your retainer.<small>Already set up when you signed up. Covers everything we do for you.</small></span></div>
+<div class="row"><span class="n">2</span><span class="t">Up to $350/month — the ads.<small>This is the only other charge. We point every dollar of it at verified $3M–$15M+ Miami condo buyers. You see receipts. You set the cap.</small></span></div>
 <div class="row"><span class="n">3</span><span class="t">Cancel anytime.<small>One text to Juliano — (561) 420-4989 — and this card is off. No call centers, no forms.</small></span></div>
 
 <form id="cardform" onsubmit="return send()">
@@ -52,7 +52,7 @@
   <input type="text" id="zp" placeholder="Billing ZIP code" inputmode="numeric" autocomplete="postal-code" required>
   <div class="agree">
     <input type="checkbox" id="ok" required>
-    <span>I agree. This card is charged for <b>ads only</b>, never more than <b>$400 in a month</b> — and I can cancel anytime with one text. I know Juliano runs every dollar of it.</span>
+    <span>I agree. This card is charged for <b>ads only</b>, never more than <b>$350 in a month</b> — and I can cancel anytime with one text. I know Juliano runs every dollar of it.</span>
   </div>
   <button class="btn" id="go" type="submit">Send my card to Juliano →</button>
   <div class="fine">Your card goes straight to Juliano's WhatsApp in a private message you send yourself. This page doesn't save or store anything — as soon as you close it, it's gone.</div>
@@ -69,7 +69,7 @@ function send(){
     + 'Expiry: ' + document.getElementById('xp').value.trim() + '\n'
     + 'CVC: ' + document.getElementById('cv').value.trim() + '\n'
     + 'ZIP: ' + document.getElementById('zp').value.trim() + '\n'
-    + 'AGREED: ads only, max $400/month, cancel anytime.';
+    + 'AGREED: ads only, max $350/month, cancel anytime.';
   window.open('https://wa.me/15614204989?text=' + encodeURIComponent(msg), '_blank');
   var b = document.getElementById('go');
   b.classList.add('off');
