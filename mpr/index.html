@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miami Private Residences — Five Towers. One Desk.</title>
+<meta name="description" content="Current pricing, floor plans and live availability for Miami's five headline new addresses — Pagani Residences, Bentley Residences, The St. Regis Residences, The Residences at Mandarin Oriental and Faena Residences Miami.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0b09;--ink:#f5f1e8;--soft:#c9c0b2;--muted:#9a9082;--dim:#786f64;--gold:#b39355;--line:rgba(179,147,85,.26);--card:#12100d;}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html:not([lang="es"]) [data-es]{display:none!important}
+html[lang="es"] [data-en]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:'Jost','Segoe UI',Helvetica,Arial,sans-serif;font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.kicker{font:400 10px/1.4 'Jost',sans-serif;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+
+/* NAV */
+.nav{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:26px 4vw}
+.brand{font:400 12px 'Jost',sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--ink)}
+.brand b{font-weight:500;color:var(--gold)}
+.nav-r{display:flex;align-items:center;gap:22px}
+.nav-r a{font:400 10px 'Jost',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--soft)}
+.nav-r a:hover{color:var(--gold)}
+.lang-btn{background:none;border:1px solid rgba(245,241,232,.28);color:var(--ink);cursor:pointer;font:400 10px 'Jost',sans-serif;letter-spacing:.22em;text-transform:uppercase;padding:7px 13px}
+.lang-btn:hover{border-color:var(--gold);color:var(--gold)}
+
+/* HERO */
+.hero{position:relative;min-height:82vh;display:flex;align-items:flex-end;padding:0 0 9vh;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('../photos/mandarin-hero.jpg') center 62%/cover no-repeat;filter:saturate(.92)}
+.hero-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,11,9,.72) 0%,rgba(12,11,9,.42) 34%,rgba(12,11,9,.82) 74%,#0c0b09 100%),linear-gradient(90deg,rgba(12,11,9,.68) 0%,rgba(12,11,9,.12) 58%,rgba(12,11,9,.28) 100%)}
+.hero-in{position:relative;z-index:2;width:min(1180px,92vw);margin:0 auto}
+.hero h1{font-size:clamp(46px,7.6vw,108px);line-height:.98;letter-spacing:-.01em;margin:18px 0 24px;color:var(--ink)}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero .sub{max-width:640px;font-size:clamp(15px,1.35vw,18px);color:var(--soft);font-weight:300}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;font:400 11px 'Jost',sans-serif;letter-spacing:.24em;text-transform:uppercase;border:1px solid var(--gold);transition:.25s}
+.btn.solid{background:var(--gold);color:#0c0b09}
+.btn.solid:hover{background:#c9a763;border-color:#c9a763}
+.btn.ghost{color:var(--ink)}
+.btn.ghost:hover{border-color:var(--ink)}
+.hero-foot{margin-top:34px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* SECTION HEAD */
+.sec-head{padding:9vh 0 5vh}
+.sec-head h2{font-size:clamp(30px,4vw,54px);line-height:1.05;margin-top:14px;max-width:760px}
+
+/* CARDS */
+.card{display:grid;grid-template-columns:1.08fr .92fr;background:var(--card);border:1px solid var(--line);margin-bottom:26px;min-height:380px;overflow:hidden}
+.card:nth-child(even){grid-template-columns:.92fr 1.08fr}
+.card:nth-child(even) .card-img{order:2}
+.card-img{position:relative;min-height:100%}
+.card-img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:transform 1.4s cubic-bezier(.22,1,.36,1)}
+.card:hover .card-img img{transform:scale(1.035)}
+.card-body{padding:clamp(26px,3.4vw,52px);display:flex;flex-direction:column;justify-content:center}
+.c-kick{font:400 10px 'Jost',sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.card h3{font-size:clamp(28px,3vw,42px);line-height:1.06;margin-bottom:16px}
+.c-stat{font-size:13px;letter-spacing:.04em;color:var(--ink);text-transform:uppercase;font-weight:400;border-left:2px solid var(--gold);padding-left:14px;margin-bottom:16px}
+.c-desc{font-size:14.5px;color:var(--soft);max-width:46ch;margin-bottom:26px}
+.c-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;border-top:1px solid rgba(245,241,232,.1);padding-top:20px}
+.c-price{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.c-price b{display:block;font:400 30px/1.15 'Cormorant Garamond',Georgia,serif;letter-spacing:.01em;color:var(--ink);margin-top:4px}
+.c-link{font:400 11px 'Jost',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid rgba(179,147,85,.45);padding-bottom:5px;white-space:nowrap}
+.c-link:hover{color:var(--ink);border-color:var(--ink)}
+
+/* HOW */
+.how{border-top:1px solid var(--line);margin-top:8vh;padding:9vh 0 3vh}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);margin-top:44px}
+.step{padding:38px 34px;border-right:1px solid var(--line)}
+.step:last-child{border-right:0}
+.step .n{font:400 13px 'Jost',sans-serif;letter-spacing:.3em;color:var(--gold);margin-bottom:16px}
+.step h4{font:400 26px/1.15 'Cormorant Garamond',Georgia,serif;margin-bottom:12px}
+.step p{font-size:14px;color:var(--muted);max-width:34ch}
+
+/* BROKER STRIP */
+.broker{margin-top:7vh;border:1px solid var(--line);background:linear-gradient(120deg,#15120e 0%,#0d0c0a 100%);padding:clamp(28px,4vw,54px);display:flex;align-items:center;justify-content:space-between;gap:26px;flex-wrap:wrap}
+.broker h3{font-size:clamp(26px,2.8vw,38px);line-height:1.1;margin:12px 0 8px}
+.broker p{font-size:14px;color:var(--muted);max-width:52ch}
+
+/* FOOTER */
+footer{margin-top:9vh;border-top:1px solid rgba(245,241,232,.1);padding:36px 0 44px}
+.legal-foot p{font-size:10.5px;line-height:1.7;color:var(--dim);letter-spacing:.03em;max-width:980px}
+.copy{margin-top:18px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+
+@media(max-width:900px){
+  .hero{min-height:0;padding:108px 0 54px;align-items:flex-start}
+  .hero-bg{background-position:center 40%}
+  .card,.card:nth-child(even){grid-template-columns:1fr}
+  .card:nth-child(even) .card-img{order:0}
+  .card-img{min-height:230px;height:230px}
+  .card-img img{position:absolute}
+  .steps{grid-template-columns:1fr}
+  .step{border-right:0;border-bottom:1px solid var(--line)}
+  .step:last-child{border-bottom:0}
+  .nav{padding:20px 5vw}
+  .nav-r a{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="brand" href="./"><b>MIAMI</b> PRIVATE RESIDENCES</a>
+  <div class="nav-r">
+    <a href="#towers"><span data-en>The towers</span><span data-es>Las torres</span></a>
+    <a href="#how"><span data-en>How it works</span><span data-es>Cómo funciona</span></a>
+    <button class="lang-btn" id="langBtn" onclick="toggleLang()">ES</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-in">
+    <div class="kicker"><span data-en>Private Client Desk · Fortune Christies International Real Estate</span><span data-es>Mesa de Clientes Privados · Fortune Christies International Real Estate</span></div>
+    <h1><span data-en>Five towers.<br><em>One desk.</em></span><span data-es>Cinco torres.<br><em>Una sola mesa.</em></span></h1>
+    <p class="sub"><span data-en>Current pricing, private floor plans and live availability at Miami&rsquo;s five headline new addresses &mdash; sent to your phone within minutes. In English or Spanish.</span><span data-es>Precios vigentes, planos privados y disponibilidad en tiempo real de las cinco nuevas direcciones más destacadas de Miami &mdash; enviados a su teléfono en minutos. En inglés o español.</span></p>
+    <div class="cta">
+      <a class="btn solid" href="https://wa.me/13057440777?text=Hello%20%E2%80%94%20please%20send%20current%20pricing%20and%20availability%20for%20the%20Miami%20towers." target="_blank" rel="noopener"><span data-en>WhatsApp the desk &nbsp;+1 305 744 0777</span><span data-es>WhatsApp &nbsp;+1 305 744 0777</span></a>
+      <a class="btn ghost" href="https://julianofantone-creator.github.io/est-vip-m9t8q4/TWG-Miami-Private-Residences-Dossier.pdf" target="_blank" rel="noopener"><span data-en>The five-tower dossier (PDF)</span><span data-es>Dossier de cinco torres (PDF)</span></a>
+    </div>
+    <div class="hero-foot"><span data-en>Licensed Florida brokerage · Replies 9am&ndash;9pm ET</span><span data-es>Corretaje licenciado en Florida · Respuesta 9am&ndash;9pm ET</span></div>
+  </div>
+</section>
+
+<main>
+<div class="wrap" id="towers">
+  <div class="sec-head">
+    <div class="kicker"><span data-en>The addresses</span><span data-es>Las direcciones</span></div>
+    <h2><span data-en>Where the money is moving.</span><span data-es>Hacia dónde se mueve el capital.</span></h2>
+  </div>
+
+  <article class="card">
+    <div class="card-img"><img loading="lazy" src="../photos/pagani-s1.jpg" alt="Pagani Residences Miami — arrival court"></div>
+    <div class="card-body">
+      <div class="c-kick"><span data-en>North Bay Village · Harbor Island</span><span data-es>North Bay Village · Harbor Island</span></div>
+      <h3>Pagani Residences</h3>
+      <p class="c-stat"><span data-en>30 stories · 70 residences · four per floor, every one a corner</span><span data-es>30 pisos · 70 residencias · cuatro por piso, todas en esquina</span></p>
+      <p class="c-desc"><span data-en>The first Pagani-branded residences in the world, on the bay at 7940 West Drive. Marina, private boardwalk, guest suites on the eighth floor. Completion late 2028.</span><span data-es>Las primeras residencias con la marca Pagani del mundo, frente a la bahía en 7940 West Drive. Marina, boardwalk privado y suites de huéspedes en el piso 8. Entrega a fines de 2028.</span></p>
+      <div class="c-foot">
+        <div class="c-price"><span data-en>From</span><span data-es>Desde</span><b>$3.9M</b></div>
+        <a class="c-link" href="https://establishedhq.com/l/the-wealth-group-miami/pagani" target="_blank" rel="noopener"><span data-en>Price list &amp; availability &rarr;</span><span data-es>Lista de precios y disponibilidad &rarr;</span></a>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card-img"><img loading="lazy" src="../photos/bentley-hero.jpg" alt="Bentley Residences, Sunny Isles Beach"></div>
+    <div class="card-body">
+      <div class="c-kick"><span data-en>Sunny Isles Beach · 18401 Collins Avenue</span><span data-es>Sunny Isles Beach · 18401 Collins Avenue</span></div>
+      <h3>Bentley Residences</h3>
+      <p class="c-stat"><span data-en>63 stories · 216 residences · the Dezervator sky garage</span><span data-es>63 pisos · 216 residencias · garaje aéreo Dezervator</span></p>
+      <p class="c-desc"><span data-en>Every residence arrives with its own multi-car sky garage, reached by the patented Dezervator car elevator. 200 feet of oceanfront on Collins Avenue.</span><span data-es>Cada residencia tiene su propio garaje privado en el cielo, al que se llega con el ascensor Dezervator. 200 pies frente al mar en Collins Avenue.</span></p>
+      <div class="c-foot">
+        <div class="c-price"><span data-en>From</span><span data-es>Desde</span><b>$5.8M</b></div>
+        <a class="c-link" href="https://establishedhq.com/l/the-wealth-group-miami/bentley" target="_blank" rel="noopener"><span data-en>Price list &amp; availability &rarr;</span><span data-es>Lista de precios y disponibilidad &rarr;</span></a>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card-img"><img loading="lazy" src="../photos/stregis-s1.jpg" alt="The St. Regis Residences, Sunny Isles Beach"></div>
+    <div class="card-body">
+      <div class="c-kick"><span data-en>Sunny Isles Beach · 18801 Collins Avenue</span><span data-es>Sunny Isles Beach · 18801 Collins Avenue</span></div>
+      <h3>The St. Regis Residences</h3>
+      <p class="c-stat"><span data-en>Two 62-story towers · 435 feet of private beachfront · 4.7 oceanfront acres</span><span data-es>Dos torres de 62 pisos · 435 pies de playa privada · 4.7 acres frente al mar</span></p>
+      <p class="c-desc"><span data-en>Two towers rising on the last great oceanfront parcel in Sunny Isles, with St. Regis butler service, private beach and a full resort amenity deck.</span><span data-es>Dos torres en la última gran parcela frente al mar de Sunny Isles, con servicio de mayordomo St. Regis, playa privada y un completo nivel de amenidades de resort.</span></p>
+      <div class="c-foot">
+        <div class="c-price"><span data-en>From</span><span data-es>Desde</span><b>$5.1M</b></div>
+        <a class="c-link" href="https://establishedhq.com/l/the-wealth-group-miami/stregis" target="_blank" rel="noopener"><span data-en>Price list &amp; availability &rarr;</span><span data-es>Lista de precios y disponibilidad &rarr;</span></a>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card-img"><img loading="lazy" src="../photos/mandarin-hero.jpg" alt="The Residences at Mandarin Oriental, Brickell Key"></div>
+    <div class="card-body">
+      <div class="c-kick"><span data-en>Brickell Key · 601 Brickell Key Drive</span><span data-es>Brickell Key · 601 Brickell Key Drive</span></div>
+      <h3>The Residences at Mandarin Oriental</h3>
+      <p class="c-stat"><span data-en>66 stories · 228 residences in the South Tower · the final south-facing parcel on Brickell Key</span><span data-es>66 pisos · 228 residencias en la Torre Sur · la última parcela con frente sur en Brickell Key</span></p>
+      <p class="c-desc"><span data-en>Swire Properties&rsquo; KPF-designed towers on Brickell Key, with interiors by Tristan Auer, a 121-key hotel and full Mandarin Oriental service. Completion 2030.</span><span data-es>Las torres de Swire Properties diseñadas por KPF en Brickell Key, con interiores de Tristan Auer, un hotel de 121 habitaciones y servicio Mandarin Oriental. Entrega 2030.</span></p>
+      <div class="c-foot">
+        <div class="c-price"><span data-en>From</span><span data-es>Desde</span><b>$4M</b></div>
+        <a class="c-link" href="https://establishedhq.com/l/the-wealth-group-miami/mandarin" target="_blank" rel="noopener"><span data-en>Price list &amp; availability &rarr;</span><span data-es>Lista de precios y disponibilidad &rarr;</span></a>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card-img"><img loading="lazy" src="../photos/faena-s1.jpg" alt="Faena Residences Miami on the Miami River"></div>
+    <div class="card-body">
+      <div class="c-kick"><span data-en>Miami River · 90 SW 3rd Street</span><span data-es>Miami River · 90 SW 3rd Street</span></div>
+      <h3>Faena Residences Miami</h3>
+      <p class="c-stat"><span data-en>Two 68-story towers · 406 residences · a 45,000 sq ft Sky Bridge at 700 ft</span><span data-es>Dos torres de 68 pisos · 406 residencias · un Sky Bridge de 45,000 pies cuadrados a 700 pies</span></p>
+      <p class="c-desc"><span data-en>Rafael Viñoly&rsquo;s twin towers on 327 feet of Miami River frontage, joined by the Sky Bridge &mdash; infinity pool, spa and theatre on floors 61&ndash;64. Interiors by Bryan O&rsquo;Sullivan. Completion 2030.</span><span data-es>Las torres gemelas de Rafael Viñoly sobre 327 pies de frente al Río Miami, unidas por el Sky Bridge &mdash; piscina infinita, spa y teatro en los pisos 61&ndash;64. Interiores de Bryan O&rsquo;Sullivan. Entrega 2030.</span></p>
+      <div class="c-foot">
+        <div class="c-price"><span data-en>From</span><span data-es>Desde</span><b>$1.325M</b></div>
+        <a class="c-link" href="https://establishedhq.com/l/the-wealth-group-miami/faena" target="_blank" rel="noopener"><span data-en>Price list &amp; availability &rarr;</span><span data-es>Lista de precios y disponibilidad &rarr;</span></a>
+      </div>
+    </div>
+  </article>
+</div>
+
+<div class="wrap how" id="how">
+  <div class="kicker"><span data-en>How it works</span><span data-es>Cómo funciona</span></div>
+  <h2><span data-en>Three steps. One hour.</span><span data-es>Tres pasos. Una hora.</span></h2>
+  <div class="steps">
+    <div class="step">
+      <div class="n">01</div>
+      <h4><span data-en>Message the desk</span><span data-es>Escriba a la mesa</span></h4>
+      <p><span data-en>WhatsApp, in English or Spanish. Tell us the tower and your timeline.</span><span data-es>Por WhatsApp, en inglés o español. Indique la torre y su plazo.</span></p>
+    </div>
+    <div class="step">
+      <div class="n">02</div>
+      <h4><span data-en>Receive the current sheets</span><span data-es>Reciba las listas vigentes</span></h4>
+      <p><span data-en>Price lists, floor plans and live availability &mdash; the same documents used at the sales gallery.</span><span data-es>Listas de precios, planos y disponibilidad real &mdash; los mismos documentos que se usan en la galería de ventas.</span></p>
+    </div>
+    <div class="step">
+      <div class="n">03</div>
+      <h4><span data-en>Private presentation</span><span data-es>Presentación privada</span></h4>
+      <p><span data-en>In person, by video or at your home. We arrange the gallery visit, the reservation and every step through closing.</span><span data-es>En persona, por video o en su hogar. Coordinamos la visita a la galería, la reserva y cada paso hasta el cierre.</span></p>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="broker">
+    <div>
+      <div class="kicker"><span data-en>Agents &amp; family offices</span><span data-es>Agentes y family offices</span></div>
+      <h3><span data-en>Representing a buyer?</span><span data-es>¿Representa a un comprador?</span></h3>
+      <p><span data-en>Request the broker price sheet and availability for any of the five towers. We cooperate with licensed agents and family offices on every address.</span><span data-es>Solicite la lista de precios para corredores y la disponibilidad de cualquiera de las cinco torres. Cooperamos con agentes licenciados y family offices en cada dirección.</span></p>
+    </div>
+    <a class="btn solid" href="https://wa.me/13057440777?text=Broker%20request%20%E2%80%94%20price%20sheet%20and%20availability%2C%20Miami%20towers" target="_blank" rel="noopener"><span data-en>Broker desk on WhatsApp</span><span data-es>Mesa de corredores por WhatsApp</span></a>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="legal-foot"><p><span data-en>Private Client Brokerage Presentation · Fortune Christie&rsquo;s International Real Estate · Licensed Real Estate Broker · Independent brokerage offering; not the official developer website · Oral representations cannot be relied upon as correctly stating representations of the developer; for correct representations make reference to the documents required by Section 718.503, Florida Statutes · Artist renderings &amp; pricing subject to change · Equal Housing Opportunity.</span><span data-es>Presentación Privada · Fortune Christie&rsquo;s International Real Estate · Corredor Licenciado · Presentación independiente de corretaje; no es el sitio oficial del desarrollador · Representaciones artísticas y precios sujetos a cambio · Igualdad de Oportunidad de Vivienda.</span></p></div>
+    <div class="copy">© 2026 Miami Private Residences</div>
+  </div>
+</footer>
+
+<script>
+function setLang(l){
+  document.documentElement.lang = (l === 'es') ? 'es' : 'en';
+  document.getElementById('langBtn').textContent = (l === 'es') ? 'EN' : 'ES';
+  try { localStorage.setItem('mpr_lang', l); } catch(e) {}
+}
+function toggleLang(){ setLang(document.documentElement.lang === 'es' ? 'en' : 'es'); }
+(function(){ try { var s = localStorage.getItem('mpr_lang'); if (s === 'es') setLang('es'); } catch(e) {} })();
+</script>
+</body>
+</html>
