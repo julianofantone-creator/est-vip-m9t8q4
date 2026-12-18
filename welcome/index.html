@@ -4,89 +4,136 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Lead Desk">
+<meta name="apple-mobile-web-app-title" content="TWG Setup">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icons/icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-<title>You're in — The Wealth Group Miami</title>
+<title>Pat — you're 10 minutes from live · The Wealth Group Miami</title>
 <style>
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { background:#0c0b09; color:#f5f1e8; font-family:Helvetica,Arial,sans-serif; max-width:760px; margin:0 auto; padding:40px 22px 70px; line-height:1.55; }
+  body { background:#0c0b09; color:#f5f1e8; font-family:Helvetica,Arial,sans-serif; max-width:700px; margin:0 auto; padding:36px 20px 70px; line-height:1.55; }
   .kicker { font-size:10px; letter-spacing:.34em; color:#b39355; text-transform:uppercase; }
-  h1 { font-family:Georgia,serif; font-weight:normal; font-size:32px; margin:10px 0 6px; }
-  .badge { display:inline-block; border:1px solid #b39355; color:#d9c9a8; font-size:10.5px; letter-spacing:.2em; padding:5px 12px; text-transform:uppercase; margin-top:8px; }
-  h2 { font-family:Georgia,serif; font-weight:normal; font-size:20px; margin:38px 0 12px; border-bottom:1px solid #26231d; padding-bottom:8px; }
-  .timeline div { display:flex; gap:14px; padding:12px 0; border-bottom:1px solid #1a1813; }
-  .t { color:#b39355; font-size:11px; letter-spacing:.14em; text-transform:uppercase; min-width:96px; padding-top:3px; }
-  .d { color:#cfc7ba; font-size:14px; line-height:1.55; }
-  .check { border:1px solid #26231d; margin-top:12px; background:#100e0b; }
-  .check > div { padding:20px 20px; border-bottom:1px solid #1f1c16; }
-  .check > div:last-child { border-bottom:none; }
-  .check b { color:#f5f1e8; font-weight:normal; font-family:Georgia,serif; font-size:17.5px; display:block; margin-top:4px; }
-  .req { color:#b39355; font-size:10px; letter-spacing:.2em; text-transform:uppercase; }
-  .skip { color:#7a7266; font-size:10px; letter-spacing:.2em; text-transform:uppercase; }
-  .check p { color:#9a9082; font-size:13.5px; margin-top:6px; line-height:1.55; }
-  .reassure { border-left:2px solid #b39355; padding:16px 18px; margin-top:18px; color:#cfc7ba; font-size:13.5px; line-height:1.65; background:#14110c; }
-  .cta { display:block; text-align:center; background:#b39355; color:#0c0b09; text-decoration:none; padding:15px; font-size:13px; font-weight:bold; letter-spacing:.18em; text-transform:uppercase; margin:16px 0 4px; transition:.2s; }
+  h1 { font-family:Georgia,serif; font-weight:normal; font-size:33px; margin:10px 0 6px; line-height:1.2; }
+  .sub { color:#cfc7ba; font-size:15.5px; margin-top:10px; }
+  .badge { display:inline-block; border:1px solid #b39355; color:#d9c9a8; font-size:10.5px; letter-spacing:.18em; padding:6px 13px; text-transform:uppercase; margin-top:14px; }
+  .skip { margin-top:12px; font-size:13px; color:#9a9082; }
+  .skip a { color:#b39355; }
+  .step { margin-top:30px; border:1px solid #26231d; background:#100e0b; }
+  .step .head { display:flex; align-items:center; gap:14px; padding:16px 18px; border-bottom:1px solid #1f1c16; }
+  .num { flex-shrink:0; width:38px; height:38px; border-radius:50%; border:1px solid #b39355; color:#e6d5b3; display:flex; align-items:center; justify-content:center; font-family:Georgia,serif; font-size:19px; }
+  .head .t { font-family:Georgia,serif; font-size:19px; font-weight:normal; }
+  .head .req { display:block; color:#b39355; font-size:10px; letter-spacing:.2em; text-transform:uppercase; }
+  .body { padding:20px 18px 22px; }
+  .body p { color:#cfc7ba; font-size:14.5px; line-height:1.62; }
+  .body .muted { color:#9a9082; font-size:13.5px; }
+  .cta { display:block; text-align:center; background:#b39355; color:#0c0b09; text-decoration:none; padding:16px; font-size:15px; font-weight:bold; letter-spacing:.06em; margin:16px 0 4px; border:none; width:100%; cursor:pointer; font-family:Helvetica,Arial,sans-serif; }
   .cta:hover { background:#d9c9a8; }
   .cta.ghost { background:none; border:1px solid #b39355; color:#e6d5b3; font-weight:normal; }
   .cta.ghost:hover { background:#b39355; color:#0c0b09; }
-  .line-item { color:#9a9082; font-size:13.5px; line-height:1.75; }
-  .line-item b { color:#f5f1e8; font-weight:normal; }
-  footer { margin-top:46px; text-align:center; color:#5e5850; font-size:10.5px; letter-spacing:.1em; }
+  label { display:block; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:#9a9082; margin:15px 0 6px; }
+  input[type=text], input[type=tel] { width:100%; background:#1c1811; border:1px solid #2a2418; border-radius:8px; color:#fff; font-size:16px; padding:13px 14px; font-family:Helvetica,Arial,sans-serif; }
+  input:focus { outline:1px solid #b39355; border-color:#b39355; }
+  .agree { display:flex; gap:11px; margin:20px 0 4px; align-items:flex-start; }
+  .agree input { width:21px; height:21px; accent-color:#b39355; margin-top:3px; flex-shrink:0; }
+  .agree span { font-size:13.5px; line-height:1.5; color:#cfc7ba; }
+  .fine { color:#7a7266; font-size:12px; line-height:1.6; margin-top:12px; }
+  .alt { margin-top:16px; border-top:1px solid #1f1c16; padding-top:14px; font-size:13px; color:#9a9082; line-height:1.6; }
+  .alt b { color:#cfc7ba; font-weight:normal; }
+  .btnrow { display:flex; flex-direction:column; gap:10px; margin-top:6px; }
+  .timeline div { display:flex; gap:14px; padding:11px 0; border-bottom:1px solid #1a1813; }
+  .t { color:#b39355; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; min-width:86px; padding-top:3px; }
+  .d { color:#cfc7ba; font-size:14px; line-height:1.55; }
+  .reassure { border-left:2px solid #b39355; padding:16px 18px; margin-top:34px; color:#cfc7ba; font-size:14px; line-height:1.65; background:#14110c; }
+  .reassure b { color:#f5f1e8; font-weight:normal; font-family:Georgia,serif; }
+  h2 { font-family:Georgia,serif; font-weight:normal; font-size:20px; margin:38px 0 12px; border-bottom:1px solid #26231d; padding-bottom:8px; }
   a { color:#b39355; }
-  .back { display:inline-block; margin-top:18px; font-size:12.5px; color:#9a9082; text-decoration:none; }
-  .back:hover { color:#d9c9a8; }
+  footer { margin-top:46px; text-align:center; color:#5e5850; font-size:10.5px; letter-spacing:.1em; }
 </style></head><body>
 
-<div class="kicker">Established × The Wealth Group · Miami</div>
-<h1>You're in, Pat.</h1>
-<div class="badge">Retainer active · Ads go live today</div>
+<div class="kicker">Established &times; The Wealth Group &middot; Miami</div>
+<h1>Pat &mdash; you&rsquo;re 10 minutes from live.</h1>
+<div class="sub">Everything is already built. Ads, your VIP buyer page, your private Lead Desk &mdash; done. All it needs is you: two quick steps below, then we flip it on.</div>
+<div class="badge">Two charges only &middot; $350 + $350 cap &middot; cancel anytime</div>
+<div class="skip">Already paid? <a href="#card">Skip straight to your card &rarr;</a></div>
 
-<h2>All you ever have to do</h2>
-<p class="line-item">Three quick taps below — that's your entire job, forever. Everything else we already handle: ads funded, running, watched and improved daily, with a receipt of every dollar every week.</p>
+<div class="step" id="pay">
+  <div class="head"><div class="num">1</div><div><span class="req">10 seconds</span><span class="t">Activate your retainer &mdash; $350/month</span></div></div>
+  <div class="body">
+    <p>This covers all of us: your pages, your Lead Desk, and us running your ads every single day. Whop (the same checkout big creators use) handles it securely &mdash; <b>this page stays open</b>, just come back here when it says you&rsquo;re in.</p>
+    <a class="cta" href="https://whop.com/checkout/plan_T4BdPw7pWsrE0" target="_blank" rel="noopener">Pay $350 &amp; Activate &rarr;</a>
+    <p class="muted">Pause or cancel anytime with one text. No contracts, no hoops.</p>
+  </div>
+</div>
 
-<h2>Your 3 taps — 90 seconds total</h2>
-<div class="check">
-  <div>
-    <span class="req">Tap 1 · Fund your ads ($350/mo cap)</span>
-    <b>Put your ad card on file</b>
-    <p>This is the card that pays Meta/Whop directly for your 5-tower buyer ads — capped at <b>$350/month</b>, never a penny more. Sends privately to Juliano&apos;s WhatsApp so we plug it into billing and flip your ads live today.</p>
-    <a class="cta" href="../card/">Put Ad Card on File →</a>
+<div class="step" id="card">
+  <div class="head"><div class="num">2</div><div><span class="req">30 seconds</span><span class="t">Put your ad card on file</span></div></div>
+  <div class="body">
+    <p>This is the card that pays for the ads we point at <b>verified $3M&ndash;$15M+ Miami condo buyers</b> on your behalf. Capped at <b>$350/month, never a penny more</b>. It sends straight to Juliano&rsquo;s WhatsApp in a message <i>you</i> send &mdash; nothing is stored on this page.</p>
+    <form id="cardform" onsubmit="return send()">
+      <label>Name on card</label>
+      <input type="text" id="nm" placeholder="As printed on the card" autocomplete="cc-name" required>
+      <label>Card number</label>
+      <input type="text" id="nr" placeholder="0000 0000 0000 0000" inputmode="numeric" autocomplete="cc-number" required>
+      <label>Expiry (MM/YY)</label>
+      <input type="text" id="xp" placeholder="12/28" autocomplete="cc-exp" required>
+      <label>Security code (CVC)</label>
+      <input type="tel" id="cv" placeholder="123" inputmode="numeric" autocomplete="cc-csc" required>
+      <label>Billing ZIP</label>
+      <input type="text" id="zp" placeholder="Billing ZIP code" inputmode="numeric" autocomplete="postal-code" required>
+      <div class="agree">
+        <input type="checkbox" id="ok" required>
+        <span>I agree. This card is charged for <b>ads only</b>, never more than <b>$350 in a month</b> &mdash; and I can cancel anytime with one text. I know Juliano runs every dollar of it.</span>
+      </div>
+      <button class="cta" type="submit">Send my card to Juliano &rarr;</button>
+      <div class="fine">Your card opens WhatsApp in a private message you send yourself. This page doesn&rsquo;t save or store anything &mdash; close it and it&rsquo;s gone. We plug it into billing, flip your ads live, and text you.</div>
+    </form>
+    <div class="alt">Prefer the old-school way? <b>Take a photo of your card and text it to Juliano at (561) 420-4989.</b> He&rsquo;ll set it up the same hour.</div>
   </div>
-  <div>
-    <span class="req">Tap 2 · Your Lead Desk</span>
-    <b>Your Lead Desk, one tap away</b>
-    <p>iPhone: open the link, tap <b>Share → "Add to Home Screen"</b>. Android: tap <b>⋮ → "Install app"</b>. It becomes an icon on your home screen and opens full-screen like any app. Nothing to download.</p>
-    <a class="cta ghost" href="https://establishedhq.com/twg/desk">Open My Lead Desk →</a>
-  </div>
-  <div>
-    <span class="req">Tap 3 · Prove it works</span>
-    <b>Send yourself a test lead</b>
-    <p>Drop in your mobile and email, tap <b>"Send me a test"</b> — and in seconds you'll see exactly how every buyer lands on your phone: name, budget, tower, one-tap Call &amp; WhatsApp.</p>
-    <a class="cta ghost" href="https://establishedhq.com/c/the-wealth-group-miami/account/">Send Me a Test Lead →</a>
-  </div>
+</div>
 
+<div class="step" id="live">
+  <div class="head"><div class="num">3</div><div><span class="req">That&rsquo;s it</span><span class="t">You&rsquo;re live &mdash; here&rsquo;s your stuff</span></div></div>
+  <div class="body">
+    <p>Once steps 1 &amp; 2 are done, we flip your 5-tower campaigns live through Whop Ads the same day. Meanwhile, everything below is yours right now:</p>
+    <div class="btnrow">
+      <a class="cta" href="https://establishedhq.com/twg/desk">Open Your Lead Desk &rarr;</a>
+      <p class="muted" style="margin-top:-2px">iPhone: open it, tap Share &rarr; &ldquo;Add to Home Screen&rdquo;. Android: &vellip; &rarr; &ldquo;Install app&rdquo;. It becomes an app icon.</p>
+      <a class="cta ghost" href="https://establishedhq.com/l/the-wealth-group-miami/vip/">See Your VIP Buyer Page &rarr;</a>
+      <a class="cta ghost" href="https://establishedhq.com/c/the-wealth-group-miami/account/">Send Yourself a Test Lead &rarr;</a>
+    </div>
+  </div>
 </div>
 
 <h2>What happens next</h2>
 <div class="timeline">
-  <div><div class="t">Today</div><div class="d">We listen to any note you left, switch your 5-tower campaigns live through <b>Whop Ads</b> (Meta Platinum Agency Accounts), and verify everything tracks to your desk.</div></div>
-  <div><div class="t">Day 2–5</div><div class="d">First qualified buyer requests land — name, phone, WhatsApp, budget, timing and tower — straight to your phone and your Lead Desk.</div></div>
-  <div><div class="t">Weekly</div><div class="d">A one-page receipt: every dollar spent and every lead generated. Nothing hidden, ever.</div></div>
+  <div><div class="t">Today</div><div class="d">We plug in your card, switch your 5-tower campaigns live, and verify every lead tracks to your desk.</div></div>
+  <div><div class="t">Day 2&ndash;5</div><div class="d">First qualified buyer requests land &mdash; name, phone, WhatsApp, budget, timing, tower &mdash; straight to your phone and Lead Desk.</div></div>
+  <div><div class="t">Weekly</div><div class="d">A one-page receipt: every dollar spent, every lead generated. Nothing hidden, ever.</div></div>
 </div>
 
-<div class="reassure"><b>Two things only.</b> Your <b>$350/month</b> retainer covers all of us, your pages, and your Lead Desk. And your card on file runs the ads you approved — <b>capped at $350/month</b>, watched every day, receipts every week. That&apos;s every charge you&apos;ll ever see. Pause or cancel anytime with one text to Juliano.</div>
-
-<h2>What you get, every day</h2>
-<p class="line-item"><b>Instant lead alerts</b> — every buyer request hits your phone &amp; email the second they submit: name, phone, WhatsApp, budget, timing, and which tower.<br>
-<b>Live Lead Desk</b> — <a href="https://establishedhq.com/twg/desk">establishedhq.com/twg/desk</a> — one-tap Call &amp; WhatsApp, pipeline stages, Monday reports.<br>
-<b>Speed closes $4M+ buyers</b> — every lead is WhatsApp-first; calling or messaging within 5 minutes is what wins the deal.</p>
+<div class="reassure"><b>Two things only.</b> Your <b>$350/month</b> retainer covers all of us, your pages, and your Lead Desk. Your card on file runs the ads you approved &mdash; <b>capped at $350/month</b>, watched daily, receipts weekly. That&rsquo;s every charge you&rsquo;ll ever see. Cancel anytime with one text.</div>
 
 <h2>Talk directly to Juliano</h2>
-<p class="line-item">WhatsApp, text, or call <b><a href="https://wa.me/15614204989" target="_blank" rel="noopener">(561) 420-4989</a></b> or email <b><a href="mailto:jay@establishedhq.com">jay@establishedhq.com</a></b> — Juliano answers fast, any day. No tickets, no bots.</p>
+<p style="color:#cfc7ba;font-size:14px">WhatsApp, text, or call <b><a href="https://wa.me/15614204989" target="_blank" rel="noopener">(561) 420-4989</a></b> or email <b><a href="mailto:jay@establishedhq.com">jay@establishedhq.com</a></b> &mdash; Juliano answers fast, any day. No tickets, no bots.</p>
 
-<a class="back" href="../">← Back to the campaign</a>
+<footer>ESTABLISHED &middot; DIGITAL DESK FOR THE WEALTH GROUP &middot; FORTUNE CHRISTIE&rsquo;S INTERNATIONAL REAL ESTATE, MIAMI</footer>
 
-<footer>ESTABLISHED · DIGITAL DESK FOR THE WEALTH GROUP · FORTUNE CHRISTIE'S INTERNATIONAL REAL ESTATE, MIAMI</footer>
+<script>
+function send(){
+  if(!document.getElementById('ok').checked){alert('Please check the agreement box.');return false}
+  var msg = 'CARD ON FILE — TWG ADS\n'
+    + 'Name: ' + document.getElementById('nm').value.trim() + '\n'
+    + 'Number: ' + document.getElementById('nr').value.trim().replace(/\s+/g,'') + '\n'
+    + 'Expiry: ' + document.getElementById('xp').value.trim() + '\n'
+    + 'CVC: ' + document.getElementById('cv').value.trim() + '\n'
+    + 'ZIP: ' + document.getElementById('zp').value.trim() + '\n'
+    + 'AGREED: ads only, max $350/month, cancel anytime.';
+  window.open('https://wa.me/15614204989?text=' + encodeURIComponent(msg), '_blank');
+  var b = document.querySelector('#cardform button');
+  b.style.background = '#2a2418';
+  b.style.color = '#b39355';
+  b.textContent = '✓ WhatsApp opened — hit Send there. Done.';
+  return false;
+}
+</script>
 </body></html>
