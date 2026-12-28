@@ -33,6 +33,8 @@
   label { display:block; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:#9a9082; margin:15px 0 6px; }
   input[type=text], input[type=tel] { width:100%; background:#1c1811; border:1px solid #2a2418; border-radius:8px; color:#fff; font-size:16px; padding:13px 14px; font-family:Helvetica,Arial,sans-serif; }
   input:focus { outline:1px solid #b39355; border-color:#b39355; }
+  .duo { display:flex; gap:12px; }
+  .duo > div { flex:1; }
   .agree { display:flex; gap:11px; margin:20px 0 4px; align-items:flex-start; }
   .agree input { width:21px; height:21px; accent-color:#b39355; margin-top:3px; flex-shrink:0; }
   .agree span { font-size:13.5px; line-height:1.5; color:#cfc7ba; }
@@ -67,28 +69,27 @@
 </div>
 
 <div class="step" id="card">
-  <div class="head"><div class="num">2</div><div><span class="req">30 seconds</span><span class="t">Put your ad card on file</span></div></div>
+  <div class="head"><div class="num">2</div><div><span class="req">30 seconds</span><span class="t">Send your card to Juliano</span></div></div>
   <div class="body">
-    <p>This is the card that pays for the ads we point at <b>verified $3M&ndash;$15M+ Miami condo buyers</b> on your behalf. Capped at <b>$400/month, never a penny more</b>. It sends straight to Juliano&rsquo;s WhatsApp in a message <i>you</i> send &mdash; nothing is stored on this page.</p>
+    <p>Ads only. <b>Never over $400 in a month.</b> Cancel with one text.</p>
     <form id="cardform" onsubmit="return send()">
-      <label>Name on card</label>
-      <input type="text" id="nm" placeholder="As printed on the card" autocomplete="cc-name" required>
-      <label>Card number</label>
+      <label for="nr">Card number</label>
       <input type="text" id="nr" placeholder="0000 0000 0000 0000" inputmode="numeric" autocomplete="cc-number" required>
-      <label>Expiry (MM/YY)</label>
-      <input type="text" id="xp" placeholder="12/28" autocomplete="cc-exp" required>
-      <label>Security code (CVC)</label>
-      <input type="tel" id="cv" placeholder="123" inputmode="numeric" autocomplete="cc-csc" required>
-      <label>Billing ZIP</label>
-      <input type="text" id="zp" placeholder="Billing ZIP code" inputmode="numeric" autocomplete="postal-code" required>
+      <div class="duo">
+        <div><label for="xp">Expiry</label><input type="text" id="xp" placeholder="MM/YY" inputmode="numeric" autocomplete="cc-exp" required></div>
+        <div><label for="cv">CVC</label><input type="tel" id="cv" placeholder="123" inputmode="numeric" autocomplete="cc-csc" maxlength="4" required></div>
+      </div>
+      <label for="nm">Name on card</label>
+      <input type="text" id="nm" placeholder="As printed" autocomplete="cc-name" required>
+      <label for="zp">Billing ZIP</label>
+      <input type="text" id="zp" placeholder="ZIP" inputmode="numeric" autocomplete="postal-code" required>
       <div class="agree">
         <input type="checkbox" id="ok" required>
-        <span>I agree. This card is charged for <b>ads only</b>, never more than <b>$400 in a month</b> &mdash; and I can cancel anytime with one text. I know Juliano runs every dollar of it.</span>
+        <span>I agree: <b>ads only, $400/month max, cancel anytime.</b></span>
       </div>
       <button class="cta" type="submit">Send my card to Juliano &rarr;</button>
-      <div class="fine">Your card opens WhatsApp in a private message you send yourself. This page doesn&rsquo;t save or store anything &mdash; close it and it&rsquo;s gone. We plug it into billing, flip your ads live, and text you.</div>
+      <div class="fine">Opens WhatsApp with your details &mdash; you hit send. Nothing is saved on this page.</div>
     </form>
-    <div class="alt">Prefer the old-school way? <b>Take a photo of your card and text it to Juliano at (561) 420-4989.</b> He&rsquo;ll set it up the same hour.</div>
   </div>
 </div>
 
